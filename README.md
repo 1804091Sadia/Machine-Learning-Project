@@ -1,74 +1,45 @@
-# Laptop Prices Analysis and Prediction
+# Laptop Price Analysis and Prediction
 
-A **Machine Learning project** analyzing a dataset of laptops to understand price determinants and predict laptop prices and types. This project involves **data analysis, visualization, and machine learning** using Python.
-
----
-
-## Project Description
-
-This project explores a dataset containing information on various laptop models, including:
-
-* Brand, Product, and Type
-* Screen size and resolution
-* RAM, storage, and CPU/GPU specifications
-* Operating system, weight, and price in euros
-
-The goal is to **analyze the factors affecting laptop prices**, build **predictive models**, and visualize data patterns.
-
----
+Exploratory data analysis and machine learning on 1,275 laptop models: what drives laptop prices, and how well price and laptop type can be predicted from the specifications. Course project; the task brief is in [`Machine Learning Project.pdf`](Machine%20Learning%20Project.pdf).
 
 ## Dataset
 
-The dataset `laptop_prices.csv` contains the following columns:
+`laptop_prices.csv`: 1,275 laptops with 23 columns, including brand, type, screen size and resolution, RAM, CPU, GPU, storage, operating system, weight and price in euros.
 
-* `Company`, `Product`, `TypeName`, `Inches`, `Ram`, `OS`, `Weight`
-* `Price_euros`, `Screen`, `ScreenW`, `ScreenH`, `RetinaDisplay`
-* `CPU_company`, `CPU_freq`, `CPU_model`
-* `PrimaryStorage`, `SecondaryStorage`, `PrimaryStorageType`, `SecondaryStorageType`
-* `GPU_company`, `GPU_model`
+## What I did and what I found
 
----
+| Task | Method | Finding |
+|---|---|---|
+| **a. Top brands** | count products per brand | Dell (291), Lenovo (289), HP (268), Asus (152), Acer (101) |
+| **b. Price by brand** | mean price per brand | Highest: Razer (€3,346 on average). Lowest: Vero (€217) |
+| **c. What correlates with price** | Pearson correlation and heatmap | RAM is the strongest (r = 0.74), then CPU frequency (0.43); weight (0.21) and screen size (0.07) matter little |
+| **d. Feature engineering** | new `StorageTotal` column | primary + secondary storage |
+| **e. Predict price** (regression) | Linear Regression vs. Random Forest on RAM, screen size, CPU frequency, primary storage and GPU brand (one-hot encoded); 80/20 split and 5-fold cross-validation | **Random Forest is best**, see table below |
+| **f. Predict laptop type** (classification) | Random Forest classifier on screen size, RAM, primary storage and weight | 70.6% accuracy; weight is by far the most important feature |
 
-## Project Goals
+### Price prediction
 
-The project addresses the following tasks:
+| Model | Test RMSE | Test R² | 5-fold CV R² |
+|---|---:|---:|---:|
+| Linear Regression | €405.6 | 0.669 | 0.601 |
+| **Random Forest** | **€325.6** | **0.786** | **0.706** |
 
-1. **Brand Analysis:** Identify the top 5 laptop brands by the number of products.
-2. **Price Analysis:** Calculate average laptop prices per brand and find the highest/lowest average.
-3. **Correlation Analysis:** Find correlations between `Price_euros` and numeric features like `CPU_freq`, `Ram`, `Inches`, and `Weight`.
-4. **Feature Engineering:** Create a new feature `StorageTotal` = `PrimaryStorage` + `SecondaryStorage`.
-5. **Regression Modeling:** Predict `Price_euros` using features like `Ram`, `Inches`, `CPU_freq`, `PrimaryStorage`, and `GPU_company`. Suggest the best regression model.
-6. **Classification Modeling:** Predict `TypeName` using features like `Inches`, `Ram`, `PrimaryStorage`, and `Weight`. Identify important features and the best classification model.
+### Laptop-type classification
 
----
+The Random Forest classifier reached **70.6% accuracy** on 255 test laptops (weighted F1 0.70). Feature importance: weight 0.54, screen size 0.17, RAM 0.17, primary storage 0.12. It recognises the common types well (Notebook F1 0.82), but it never predicts the rare ones, such as Netbook and Workstation, because there are only a few dozen examples of each.
 
-## Usage
+## Next steps
 
-1. Load the dataset in a Jupyter Notebook or Google Colab:
+- Compare the Random Forest classifier with other classifiers (logistic regression, gradient boosting) and use class weights for the rare laptop types.
+- Drop the 12 laptops with no `TypeName` before classifying (the label encoder currently treats the missing value as a seventh type).
+- Add CPU model, GPU model and screen resolution to the price model.
 
-```python
-import pandas as pd
+## How to run
 
-df = pd.read_csv("laptop_prices.csv")
-```
+1. Open `Sadia Islam Nova_Online_ML Project.ipynb` in Google Colab or Jupyter.
+2. Point `file_path` to `laptop_prices.csv` (included in this repository). The notebook mounts Google Drive by default.
+3. Install the requirements if needed: `pip install pandas numpy matplotlib seaborn scikit-learn`
 
-2. Perform analysis and modeling using Python libraries like `pandas`, `numpy`, `matplotlib`, `seaborn`, and `scikit-learn`.
+## Author
 
-3. Follow the project goals to answer all analysis and modeling questions.
-
----
-
-## Libraries Required
-
-* `pandas`
-* `numpy`
-* `matplotlib`
-* `seaborn`
-* `scikit-learn`
-
-Install via pip if needed:
-
-```bash
-pip install pandas numpy matplotlib seaborn scikit-learn
-```
-
+**Sadia Islam Nova** · [Portfolio](https://1804091sadia.github.io) · [LinkedIn](https://www.linkedin.com/in/sadia-islam-nova)
