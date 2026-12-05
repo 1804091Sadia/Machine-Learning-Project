@@ -40,6 +40,10 @@ The Random Forest classifier reached **70.6% accuracy** on 255 test laptops (wei
 2. Point `file_path` to `laptop_prices.csv` (included in this repository). The notebook mounts Google Drive by default.
 3. Install the requirements if needed: `pip install pandas numpy matplotlib seaborn scikit-learn`
 
+## License
+
+The notebook code is released under the [MIT License](LICENSE). The MIT License does not cover `laptop_prices.csv`, which keeps the licence of its original source, or the course brief `Machine Learning Project.pdf`.
+
 ## Author
 
 **Sadia Islam Nova** · [Portfolio](https://1804091sadia.github.io) · [LinkedIn](https://www.linkedin.com/in/sadia-islam-nova)
